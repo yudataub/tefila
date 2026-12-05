@@ -155,12 +155,41 @@ main{padding:8px 16px 60px}
 .feature .ft span{font-size:1em;opacity:.95;line-height:1.5}
 .feature .ft em{font-style:normal;font-weight:700;background:#fff;color:#9a3412;border-radius:999px;padding:6px 16px;align-self:flex-start;margin-top:4px}
 @media (max-width:640px){.feature{flex-direction:column}.feature img{width:100%;max-width:none;height:150px}}
+/* "bot" – the topic's AI bot right under the header (5.12.2026): a question box that opens the bot page inside */
+.botbox{display:flex;flex-direction:column;gap:6px;margin:14px 16px 4px;padding:14px 18px;border-radius:18px;background:linear-gradient(135deg,#6b4415,#a8732e);color:#fff;box-shadow:0 6px 20px rgba(107,68,21,.25)}
+.botbox b{font-size:1.25em}
+.botbox span{opacity:.95}
+.botbox div{display:flex;gap:8px}
+.botbox input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:0;border-radius:12px}
+.botbox button{font:inherit;font-weight:700;padding:10px 18px;border:0;border-radius:12px;background:#fff;color:#6b4415;cursor:pointer}
+.botbox a{color:#fff;font-size:.9em;align-self:flex-start}
+.botbox iframe{width:100%;height:min(560px,75vh);border:0;border-radius:12px;background:#f7f4ee}
+/* parts inside a tab (sort.json, optional – the Chumash catalogs, 5.12.2026): a colored card per part, then a section per part */
+.sgtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:14px 0 6px}
+.sgtile{position:relative;overflow:hidden;text-align:right;border:0;border-radius:18px;padding:14px 16px 12px;color:#fff;min-height:104px;display:flex;flex-direction:column;
+  font:inherit;cursor:pointer;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 62%,#000));box-shadow:0 5px 0 color-mix(in srgb,var(--c) 55%,#000),0 10px 20px rgba(31,35,64,.14);transition:.15s}
+.sgtile:hover{transform:translateY(-3px);filter:saturate(1.15)}
+.sgtile.on{outline:4px solid color-mix(in srgb,var(--c) 40%,#fff);transform:translateY(-3px)}
+.sgtile .em{position:absolute;left:8px;bottom:-10px;font-size:64px;line-height:1;opacity:.28;transform:rotate(-12deg)}
+.sgtile b{font-size:1.05rem;font-weight:800;line-height:1.25;max-width:90%}
+.sgtile i{font-style:normal;font-size:.8rem;opacity:.92;margin-top:3px;max-width:85%}
+.sgtile .n{margin-top:auto;padding-top:8px;font-size:.82rem;font-weight:700}.sgtile .n span{background:rgba(255,255,255,.22);padding:2px 10px;border-radius:99px}
+.sgs{margin:28px 0 8px;scroll-margin-top:12px}
+.sgs h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 10px;padding:0 0 8px;border-bottom:3px solid color-mix(in srgb,var(--c) 35%,#fff)}
+.sgs h4 button{font:inherit;font-size:1.22rem;font-weight:800;color:var(--c);background:none;border:0;padding:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.sgs h4 button:hover{text-decoration:underline}.sgs h4 small{font-size:.88rem;font-weight:500;color:var(--muted)}
+.sghead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:18px 0 0;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--c) 12%,#fff);
+  border-inline-start:6px solid var(--c);font-weight:800;font-size:1.12rem;color:#1e1b4b}
+.sghead .cn{font-size:.9rem;font-weight:500;color:var(--muted)}
+.sgback{margin-inline-start:auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.badge.kind{background:#f1f5f9;color:#334155}
+@media (max-width:640px){.sgtiles{grid-template-columns:1fr 1fr;gap:9px}.sgtile{min-height:92px;padding:11px 11px 10px}.sgtile b{font-size:.92rem;max-width:100%}.sgtile i{display:none}.sgtile .em{font-size:50px}}
 </style>
 <script async src="https://www.kol-toda.co.il/a.js"></script>
 <link rel="canonical" href="https://www.kol-toda.co.il/tefila/">
 <meta property="og:title" content="תפילה – קטלוג חומרים: הבנה, שירים, מצגות וסיפורים – הקול החמישי">
 <meta property="og:description" content="חומרי לימוד למורים על התפילה – מודה אני וברכות השחר, קריאת שמע, שמונה עשרה, הלל, לכה דודי, ברכת המזון, תפילות החגים, תפילות בתנ״ך, שירים וניגונים וסיפורים על תפילה: מצגות, דפי עבודה, משחקים ומערכי שיעור. בלי הלכות – סביב התפילה.">
-<meta property="og:image" content="https://www.kol-toda.co.il/kol-toda-og/og/sr-tefila-index.jpg">
+<meta property="og:image" content="https://www.kol-toda.co.il/tefila/og/sr-tefila-index.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://www.kol-toda.co.il/tefila/">
@@ -173,7 +202,7 @@ main{padding:8px 16px 60px}
   <a class="back" href="https://www.kol-toda.co.il/">🏠 הקול החמישי – לדף הראשי</a> <span class="back">·</span> <a class="back" href="https://www.kol-toda.co.il/t/books.html">לכל הקטלוגים</a>
   <h1 id="title">קטלוג חומרים – תפילה – הבנה, שירים, מצגות וסיפורים</h1>
   <div class="sub" style="font-weight:700;opacity:1">ספריית חומרים למורים</div>
-  <div class="sub" id="sub">1,795 חומרים לפי נושאים • בוחרים נושא, ואז מה צריך לשיעור</div>
+  <div class="sub" id="sub">1,827 חומרים לפי נושאים • בוחרים נושא, ואז מה צריך לשיעור</div>
 </div></header>
 
 <div class="tools"><div class="wrap">
@@ -192,7 +221,7 @@ main{padding:8px 16px 60px}
   <div class="tabs sub" id="subtabs"></div>
   <div class="ctx"><span id="ctx" class="ctxt"></span>
     <span class="view" role="group" aria-label="תצוגה"><button data-view="grid">▦ כרטיסים</button><button data-view="list">☰ רשימה</button></span></div>
-  <main id="main"><nav class="sidx" aria-label="נושאים"><p>1,795 חומרי לימוד ב-13 נושאים. <a href="t/index.html">רשימת כל הנושאים</a> · לכל נושא דף משלו:</p><ul><li><a href="t/general.html">כללי – מהות התפילה וכוונתה</a> (482)</li><li><a href="t/boker.html">מודה אני וברכות השחר</a> (84)</li><li><a href="t/zimra.html">פסוקי דזמרה ומזמור לתודה</a> (459)</li><li><a href="t/shema.html">קריאת שמע וברכותיה</a> (83)</li><li><a href="t/amida.html">תפילת העמידה (שמונה עשרה)</a> (89)</li><li><a href="t/hallel.html">הלל</a> (13)</li><li><a href="t/shabbat.html">תפילות וזמירות שבת</a> (38)</li><li><a href="t/mazon.html">ברכת המזון</a> (75)</li><li><a href="t/siyum.html">עלינו לשבח, אדון עולם וסיום התפילה</a> (19)</li><li><a href="t/chagim.html">תפילות החגים והימים הנוראים</a> (193)</li><li><a href="t/tanach.html">תפילות בתנ״ך ותפילות הצדיקים</a> (68)</li><li><a href="t/songs.html">שירים וניגונים על תפילה</a> (31)</li><li><a href="t/stories.html">סיפורים על תפילה</a> (161)</li></ul></nav></main>
+  <main id="main"><nav class="sidx" aria-label="נושאים"><p>1,827 חומרי לימוד ב-13 נושאים. <a href="t/index.html">רשימת כל הנושאים</a> · לכל נושא דף משלו:</p><ul><li><a href="t/general.html">כללי – מהות התפילה וכוונתה</a> (486)</li><li><a href="t/boker.html">מודה אני וברכות השחר</a> (86)</li><li><a href="t/zimra.html">פסוקי דזמרה ומזמור לתודה</a> (461)</li><li><a href="t/shema.html">קריאת שמע וברכותיה</a> (85)</li><li><a href="t/amida.html">תפילת העמידה (שמונה עשרה)</a> (89)</li><li><a href="t/hallel.html">הלל</a> (13)</li><li><a href="t/shabbat.html">תפילות וזמירות שבת</a> (40)</li><li><a href="t/mazon.html">ברכת המזון</a> (76)</li><li><a href="t/siyum.html">עלינו לשבח, אדון עולם וסיום התפילה</a> (19)</li><li><a href="t/chagim.html">תפילות החגים והימים הנוראים</a> (202)</li><li><a href="t/tanach.html">תפילות בתנ״ך ותפילות הצדיקים</a> (69)</li><li><a href="t/songs.html">שירים וניגונים על תפילה</a> (34)</li><li><a href="t/stories.html">סיפורים על תפילה</a> (167)</li></ul></nav></main>
 </div>
 
 <script>
@@ -231,6 +260,26 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const norm = s => String(s).replace(/[֑-ׇ]/g, "").toLowerCase();
 const keyOf = it => it.files[0].id;
 const idsOf = it => it.files.map(f => f.id).concat(it.dup || []);
+// parts inside each tab, sorted by hand (an optional sort.json next to data.json – the Chumash catalogs, 5.12.2026, the user:
+// "כמו בדפי החגים"). parts: {tab: [{k,l,e,c,d,rest?}]}; map: {key: "kind|part,part2|tab"} (empty kind = keep c, tab only
+// when the material moves); names: {key: title}; hide: [key]. A material with no row (added later) falls into its tab's rest part.
+let S = null;
+const SEC = 12;
+const partsOf = k => S && S.parts && S.parts[k] && S.parts[k].length > 1 ? S.parts[k] : null;
+const restOf = k => { const ps = S.parts[k]; return (ps.find(p => p.rest) || ps[ps.length - 1]).k; };
+const sgOf = it => (it._sg && it._sg[0]) || restOf(it.tab);
+const inSg = it => !state.sg || !partsOf(state.tab) || state.q.trim() || state.fmt === "fav" ||
+  (it._sg && it._sg.length ? it._sg.includes(state.sg) : state.sg === restOf(it.tab));
+function applySort(it) {
+  if (!S) return;
+  const k = keyOf(it);
+  if (S.names && S.names[k]) it.t = S.names[k];
+  const r = S.map && S.map[k]; if (!r) return;
+  const [kd, ps, tab] = r.split("|");
+  if (kd && D.cats.some(c => c.k === kd)) it.c = kd;
+  if (tab && D.tabs.some(t => t.k === tab)) it.tab = tab;
+  it._sg = ps ? ps.split(",") : [];
+}
 
 function rating(it) {
   const R = window.__ratingsApi && window.__ratingsApi.ratingsCache;
@@ -248,7 +297,7 @@ function visibleItems() {
     if (state.grade && it.gr && it.gr !== state.grade && !(it.grs && it.grs.includes(state.grade))) return false;   // unknown grade stays visible; grs = every grade the item is taught in
     if (q) return norm(it.t).includes(q) || (!!D.searchTabs && tabsOf(it).some(k => (TQ[k] || "").includes(q)));
     if (state.fmt === "fav") return true;
-    return inTab(it);
+    return inTab(it) && inSg(it);
   });
 }
 
@@ -285,8 +334,8 @@ function renderGroupTabs(cnt) {
   if (on && sub.scrollWidth > sub.clientWidth) on.scrollIntoView({block: "nearest", inline: "center"});
 }
 
-function rowHtml(it, showTab) {
-  const r = rating(it), k = keyOf(it), mine = MINE[k] || 0;
+function rowHtml(it, showTab, showKind) {
+  const r = rating(it), k = keyOf(it), mine = MINE[k] || 0, cat = showKind && D.cats.find(c => c.k === it.c);
   const tabL = showTab ? tabLabel(it.tab).split(":")[0] : "";
   const icon = (FMT[it.files[0].f.replace("achiya:", "")] || FMT.web)[0];
   const btns = it.files.map(btnHtml).join("");
@@ -294,7 +343,7 @@ function rowHtml(it, showTab) {
   return `<div class="row" data-id="${esc(k)}">
     ${thumbHtml(it, icon)}
     <div class="ti"><div class="name" title="${esc(it.t)}">${esc(it.t)}</div>${it.d ? `<div class="desc" tabindex="0" title="${esc(it.d)}">${esc(it.d)}</div>` : ""}
-      <div class="meta">${it.gr ? `<span class="badge grade">${esc(it.gr)}</span>` : ""}${tabL ? `<button type="button" class="badge tabname" data-k="${esc(it.tab)}" title="לכל החומרים במדור הזה">${esc(tabL)}</button>` : ""}${it.s ? `<span class="badge"${it.also ? ` title="נמצא גם ב: ${esc(it.also.join(", "))}"` : ""}>${esc(it.s)}</span>` : ""}${it.n ? `<span class="badge new">חדש</span>` : ""}</div></div>
+      <div class="meta">${cat ? `<span class="badge kind">${cat.e} ${esc(cat.l)}</span>` : ""}${it.gr ? `<span class="badge grade">${esc(it.gr)}</span>` : ""}${tabL ? `<button type="button" class="badge tabname" data-k="${esc(it.tab)}" title="לכל החומרים במדור הזה">${esc(tabL)}</button>` : ""}${it.s ? `<span class="badge"${it.also ? ` title="נמצא גם ב: ${esc(it.also.join(", "))}"` : ""}>${esc(it.s)}</span>` : ""}${it.n ? `<span class="badge new">חדש</span>` : ""}</div></div>
     <div class="btns">${btns}</div>
     <div class="side"><button class="rate${r.count ? " has" : ""}" data-ratebtn="1" title="דירוג משותף של המורים">${rateText(r)}</button><span class="picker">${stars}</span>
       <button class="fav${FAV.has(k) ? " on" : ""}" data-fav="1" title="שמירה ברשימה האישית שלי">${FAV.has(k) ? "♥" : "♡"}</button></div>
@@ -390,16 +439,49 @@ function render() {
   const items = visibleItems(), main = document.getElementById("main");
   renderCtx(!items.length && D.loading && D.cnt && !state.q.trim() && state.fmt !== "fav" ? D.cnt[state.tab] || 0 : items.length);
   const cross = !!state.q.trim() || state.fmt === "fav" || isGroup(state.tab);
+  const ps = !cross && partsOf(state.tab);
+  if (ps && !D.loading) return renderParts(ps);
   if (!items.length) { main.innerHTML = `<div class="empty">${D.loading ? "⏳ טוען את החומרים…" : state.fmt === "fav" ? "עוד לא שמרתם חומרים – לוחצים על ♡ ליד חומר כדי לשמור אותו כאן" : "לא נמצאו חומרים. נסו מילה אחרת או לשונית אחרת."}</div>`; return; }
+  main.innerHTML = catsHtml(items, cross);
+  loadRatings(items);
+}
+function catsHtml(items, cross) {
   const byCat = {}; items.forEach(i => (byCat[i.c] = byCat[i.c] || []).push(i));
-  main.innerHTML = D.cats.filter(c => byCat[c.k]).map(c => {
+  return D.cats.filter(c => byCat[c.k]).map(c => {
     const list = sortItems(byCat[c.k]);
     const first = list.slice(0, PAGE).map(i => rowHtml(i, cross)).join("");
     const rest = list.length > PAGE ? `<button class="more" data-cat="${c.k}">הצגת כל ${list.length}</button>` : "";
     const cc = CATCOL[c.k] || CATCOL.more;
     return `<details class="cat" open data-cat="${c.k}" style="--cc:${cc[0]};--cs:${cc[1]}"><summary><span><span class="ce">${c.e}</span>${esc(c.l)}</span><span class="cnt">${list.length}</span></summary><div class="rows">${first}</div>${rest}</details>`;
   }).join("");
-  loadRatings(items);
+}
+// a tab with parts: a colored card per part on top; no part chosen – a section per part (its first materials and a button
+// to the whole part); a part chosen – that part's materials by kind, as in any tab
+function renderParts(ps) {
+  const main = document.getElementById("main"), sg = state.sg, by = {};
+  state.sg = ""; const all = visibleItems(); state.sg = sg;
+  all.forEach(i => { const k = sgOf(i); (by[k] = by[k] || []).push(i); });
+  const cur = ps.find(p => p.k === sg), used = ps.filter(p => by[p.k] || p.k === sg);
+  const n = p => cur && p.k === cur.k ? visibleItems().length : (by[p.k] || []).length;
+  const tiles = used.length > 1 ? `<div class="sgtiles">${used.map(p => `<button class="sgtile${p.k === sg ? " on" : ""}" style="--c:${p.c}" data-sg="${p.k === sg ? "" : p.k}">` +
+    `<span class="em">${p.e}</span><b>${esc(p.l)}</b>${p.d ? `<i>${esc(p.d)}</i>` : ""}<span class="n"><span>${n(p)} חומרים</span></span></button>`).join("")}</div>` : "";
+  if (!all.length) { main.innerHTML = `<div class="empty">לא נמצאו חומרים. נסו סינון אחר.</div>`; return; }
+  if (cur) {
+    const list = visibleItems();
+    main.innerHTML = tiles + `<div class="sghead" style="--c:${cur.c}"><span>${cur.e} ${esc(cur.l)}</span><span class="cn">${list.length} חומרים</span>` +
+      `<button class="sgback" data-sg="">✕ לכל החלקים של ${esc(tabLabel(state.tab).split(":")[0])}</button></div>` + catsHtml(list, false);
+    return loadRatings(list);
+  }
+  main.innerHTML = tiles + used.map(p => { const a = sortItems(by[p.k]);
+    return `<section class="sgs" id="sg-${p.k}" style="--c:${p.c}"><h4><button data-sg="${p.k}"><span class="em">${p.e}</span>${esc(p.l)}</button>` +
+      `<small>${a.length} חומרים${p.d ? " · " + esc(p.d) : ""}</small></h4><div class="rows">${a.slice(0, SEC).map(i => rowHtml(i, false, true)).join("")}</div>` +
+      (a.length > SEC ? `<button class="more" data-sg="${p.k}">לכל ${a.length} החומרים ב„${esc(p.l.split(" – ")[0])}”</button>` : "") + `</section>`; }).join("");
+  loadRatings(all);
+}
+function setSg(k) {
+  state.sg = k;
+  history.replaceState(null, "", k ? "#" + encodeURIComponent(state.tab) + "&sg=" + k : tabUrl(state.tab));
+  render(); document.getElementById("tabs").scrollIntoView({block: "start"});
 }
 
 async function loadRatings(items) {
@@ -428,24 +510,25 @@ function tabUrl(k) {
 // a catalog with a page per person (D.pages, gedolim): choosing a person opens the page – it has the materials and a search
 // of its own (21.10, the user: "שכל פעם שמבקשים אחד מגדול ישראל ישר נפתח הדף שלו")
 const pageOf = k => D.pages && D.tabs.some(t => t.k === k && t.g && !t.k.startsWith("gen-")) ? D.pages + k + ".html" : "";
-function setTab(k) { if (pageOf(k)) { location.href = pageOf(k); return; } state.tab = k; state.q = ""; document.getElementById("q").value = ""; if (state.fmt === "fav") state.fmt = ""; history.replaceState(null, "", tabUrl(k)); renderChips(); render(); window.scrollTo({top: 0}); }
+function setTab(k) { if (pageOf(k)) { location.href = pageOf(k); return; } state.tab = k; state.sg = ""; state.q = ""; document.getElementById("q").value = ""; if (state.fmt === "fav") state.fmt = ""; history.replaceState(null, "", tabUrl(k)); renderChips(); render(); window.scrollTo({top: 0}); }
 function renderChips() {
   document.getElementById("fmt").innerHTML = FILTERS.map(([k, l]) => `<button class="chip${state.fmt === k ? " on" : ""}" data-fmt="${k}">${l}</button>`).join("");
 }
 
 document.addEventListener("click", async e => {
   const v = e.target.closest("[data-view]"); if (v) return setView(v.dataset.view);
-  const t = e.target.closest("[data-k],[data-fmt],[data-cat].more,[data-rate],[data-fav],[data-ratebtn],[data-clear]");
+  const t = e.target.closest("[data-k],[data-fmt],[data-cat].more,[data-sg],[data-rate],[data-fav],[data-ratebtn],[data-clear]");
   const mineP = t && t.closest(".side") ? t.closest(".side").querySelector(".picker") : null;
   document.querySelectorAll(".picker.open").forEach(p => { if (p !== mineP) p.classList.remove("open"); });
   if (!t) return;
+  if (t.dataset.sg !== undefined) return setSg(t.dataset.sg);
   if (t.dataset.clear !== undefined) return clearFilter(t.dataset.clear);
   if (t.dataset.ratebtn) { mineP.classList.toggle("open"); return; }
   if (t.dataset.k !== undefined) return setTab(t.dataset.k);
   if (t.dataset.fmt !== undefined) { state.fmt = state.fmt === t.dataset.fmt ? "" : t.dataset.fmt; renderChips(); return render(); }
   if (t.classList.contains("more")) {
     const c = t.dataset.cat, sec = t.closest("details");
-    const list = sortItems(visibleItems().filter(i => i.c === c));
+    const list = sortItems(visibleItems().filter(i => i.c === c));   // visibleItems keeps the chosen part (inSg)
     t.remove(); sec.querySelector(".rows").insertAdjacentHTML("beforeend", list.slice(PAGE).map(i => rowHtml(i, !!state.q.trim() || state.fmt === "fav" || isGroup(state.tab))).join(""));
     return loadRatings(list);
   }
@@ -504,7 +587,7 @@ fetch("https://www.kol-toda.co.il/search/mine.json").then(r => r.json()).then(a 
 function loadData() {
   return fetch("data.json").then(r => r.json()).then(d => {
     if (!d.parts) return d;
-    const h = decodeURIComponent(location.hash.slice(1)), tg = {}; d.tabs.forEach(t => { if (t.g) tg[t.k] = t.g; });
+    const h = decodeURIComponent(location.hash.slice(1)).split("&sg=")[0], tg = {}; d.tabs.forEach(t => { if (t.g) tg[t.k] = t.g; });
     const g = (d.groups || []).some(x => x.k === h) ? h : tg[h] || tg[d.start] || d.start, first = d.parts.find(p => p.g === g) || d.parts[0];
     const get = p => fetch(p.u).then(r => r.json());
     d.loading = true;   // the other parts start only after this one is shown: together they took its bandwidth (7.11)
@@ -516,13 +599,16 @@ function loadRest() {
   if (!D.rest) return;
   D.rest().then(parts => {
     const before = visibleItems().length;
-    parts.forEach(a => a.forEach(i => { D.items.push(i); BYKEY[keyOf(i)] = i; }));   // each material is in one part only
+    parts.forEach(a => a.forEach(i => { if (S && S.hide && S.hide.includes(keyOf(i))) return; applySort(i); D.items.push(i); BYKEY[keyOf(i)] = i; }));   // each material is in one part only
     D.loading = false; markOwn(false);
     if (visibleItems().length !== before) render(); else renderTabs();
   }).catch(() => { D.loading = false; render(); });
 }
-loadData().then(data => {
+// sort.json is optional: a catalog without it (404) looks as before
+const SORTP = fetch("sort.json").then(r => r.ok ? r.json() : null).catch(() => null);
+Promise.all([loadData(), SORTP]).then(([data, s]) => {
   D = data; FAV = new Set(load("fav", [])); MINE = load("mine", {});
+  if (s && s.parts) { S = s; if (S.hide) { const H = new Set(S.hide); D.items = D.items.filter(i => !H.has(keyOf(i))); } D.items.forEach(applySort); }
   D.items.forEach(i => BYKEY[keyOf(i)] = i);
   D.tabs.forEach(t => { if (t.g) TG[t.k] = t.g; });
   if (D.searchTabs) D.tabs.forEach(t => { TQ[t.k] = norm(t.l + " " + (t.g ? tabLabel(t.g) : "")); });
@@ -540,6 +626,14 @@ loadData().then(data => {
     hd.classList.add("hero");
     hd.style.backgroundImage = `linear-gradient(to left, rgba(30,27,75,.92) 0%, rgba(30,27,75,.72) 38%, rgba(30,27,75,.15) 75%, rgba(30,27,75,0)), url("${D.hero}")`;
   }
+  if (D.bot) {   // the topic's AI bot right under the header (5.12.2026 – user: "את הבוט צריך לשים בראש הדף"); fields: u, t, d, ph
+    const B = D.bot, full = `<a href="${esc(B.u)}" target="_blank" rel="noopener">פתיחת הבוט במסך מלא ←</a>`;
+    document.querySelector("header").insertAdjacentHTML("afterend", `<div class="wrap"><form class="botbox" id="botbox"><b>${esc(B.t)}</b>${B.d ? `<span>${esc(B.d)}</span>` : ""}<div><input id="botq" placeholder="${esc(B.ph || "")}" autocomplete="off" aria-label="שאלה לבוט"><button>שאלו</button></div>${full}</form></div>`);
+    document.getElementById("botbox").onsubmit = e => {
+      e.preventDefault(); const q = document.getElementById("botq").value.trim(); if (!q) return;
+      e.target.innerHTML = `<b>${esc(B.t)}</b><iframe src="${esc(B.u)}?embed=1&q=${encodeURIComponent(q)}" title="${esc(B.t)}"></iframe>${full}`;
+    };
+  }
   if (D.feature) {   // a big card above the tabs, e.g. the Shoftim quizzes (6.11.2026); fields: t, d, u, img, e, cta
     const F = D.feature;
     document.getElementById("tabs").insertAdjacentHTML("beforebegin", `<a class="feature" href="${esc(F.u)}" target="_blank" rel="noopener">${F.img ? `<img src="${esc(F.img)}" alt="" loading="lazy">` : ""}<span class="ft"><b>${esc((F.e ? F.e + " " : "") + F.t)}</b>${F.d ? `<span>${esc(F.d)}</span>` : ""}<em>${esc(F.cta || "לכניסה ←")}</em></span></a>`);
@@ -553,10 +647,11 @@ loadData().then(data => {
   const grades = (D.grades || ["הגיל הרך", "כיתות א, ב", "כיתות ג, ד, ה", "כיתות ו, ז, ח", "מורים", "הורים"]).filter(g => D.grs ? D.grs.includes(g) : D.items.some(i => i.gr === g || (i.grs && i.grs.includes(g))));   // D.grades: a catalog's own grade list (halacha: single grades, by the Ministry)
   document.getElementById("grade").insertAdjacentHTML("beforeend", grades.map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join(""));
   if (!grades.length) document.getElementById("grade").style.display = "none";
-  const h = decodeURIComponent(location.hash.slice(1));
+  const [h, hsg] = decodeURIComponent(location.hash.slice(1)).split("&sg=");
   if (pageOf(h)) { location.replace(pageOf(h)); return; }   // an old link to a person's tab
   state.tab = D.tabs.some(t => t.k === h) || isGroup(h) ? h : D.start || (D.tabs[1] || D.tabs[0]).k;
-  if (D.share && h === state.tab) history.replaceState(null, "", tabUrl(state.tab));   // arrived from a share page / an old #link
+  const tps = partsOf(state.tab); state.sg = hsg && tps && tps.some(p => p.k === hsg) ? hsg : "";   // #<tab>&sg=<part>: a link to one part
+  if (D.share && h === state.tab && !state.sg) history.replaceState(null, "", tabUrl(state.tab));   // arrived from a share page / an old #link
   renderChips(); markOwn(false); render(); loadRest();
 });
 </script>
