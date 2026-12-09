@@ -35,7 +35,7 @@ h1{margin:0;font-size:1.6rem;font-weight:800}
 #totop.show{display:block}
 .ctx{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px 0;font-size:1.25rem;font-weight:800;color:#1e1b4b}
 .ctxt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;flex:1 1 auto}
-.ctx .view{flex:0 0 auto;align-self:center}
+.ctx .view{flex:0 0 auto;align-self:center}.ctx .kt-acct{flex:0 0 auto;align-self:center}
 .ctx .cn{font-size:.95rem;font-weight:500;color:var(--muted)}
 .tabsep{width:1px;align-self:stretch;background:#cfd3e3;margin:2px 4px}
 .tab.aux{border-style:dashed;background:#fbfbfe}
@@ -221,7 +221,7 @@ main{padding:8px 16px 60px}
   <div class="tabs" id="tabs"></div>
   <div class="tabs sub" id="subtabs"></div>
   <div class="ctx"><span id="ctx" class="ctxt"></span>
-    <span class="view" role="group" aria-label="תצוגה"><button data-view="grid">▦ כרטיסים</button><button data-view="list">☰ רשימה</button></span></div>
+    <span class="kt-acct"></span><span class="view" role="group" aria-label="תצוגה"><button data-view="grid">▦ כרטיסים</button><button data-view="list">☰ רשימה</button></span></div>
   <main id="main"><nav class="sidx" aria-label="נושאים"><p>1,829 חומרי לימוד ב-13 נושאים. <a href="t/index.html">רשימת כל הנושאים</a> · לכל נושא דף משלו:</p><ul><li><a href="t/general.html">כללי – מהות התפילה וכוונתה</a> (491)</li><li><a href="t/boker.html">מודה אני וברכות השחר</a> (86)</li><li><a href="t/zimra.html">פסוקי דזמרה ומזמור לתודה</a> (461)</li><li><a href="t/shema.html">קריאת שמע וברכותיה</a> (85)</li><li><a href="t/amida.html">תפילת העמידה (שמונה עשרה)</a> (89)</li><li><a href="t/hallel.html">הלל</a> (10)</li><li><a href="t/siyum.html">עלינו לשבח, אדון עולם וסיום התפילה</a> (19)</li><li><a href="t/shabbat.html">תפילות וזמירות שבת</a> (40)</li><li><a href="t/chagim.html">תפילות החגים והימים הנוראים</a> (202)</li><li><a href="t/mazon.html">ברכת המזון</a> (76)</li><li><a href="t/tanach.html">תפילות בתנ״ך ותפילות הצדיקים</a> (69)</li><li><a href="t/songs.html">שירים וניגונים על תפילה</a> (34)</li><li><a href="t/stories.html">סיפורים על תפילה</a> (167)</li></ul></nav></main>
 </div>
 
@@ -563,6 +563,8 @@ document.getElementById("src").addEventListener("change", e => { state.src = e.t
 document.getElementById("grade").addEventListener("change", e => { state.grade = e.target.value; render(); });
 document.getElementById("sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
 window.addEventListener("ratings-ready", () => D && render());
+// my lists came from another device (lists.js, the user 9.12.2026): read them again
+window.addEventListener("kt-lists-changed", () => { if (!D) return; FAV = new Set(load("fav", [])); MINE = load("mine", {}); render(); });
 function setView(v) {
   document.getElementById("main").classList.toggle("grid", v === "grid");
   document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === v));
@@ -699,5 +701,6 @@ window.__ratingsApi = {fetchRatings, submitRating, ratingsCache};
 getDocs(collection(db, "ratings")).then(s => s.forEach(d => ratingsCache.set(d.id, d.data()))).catch(e => console.error("ratings failed", e))
   .then(() => window.dispatchEvent(new Event("ratings-ready")));
 </script>
+<script type="module" src="https://www.kol-toda.co.il/lists/lists.js"></script>
 </body>
 </html>
